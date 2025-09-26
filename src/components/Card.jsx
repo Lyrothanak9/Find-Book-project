@@ -168,11 +168,11 @@ const Card = ({ searchQuery }) => {
                         (e.target.src = getPlaceholder(book.title))
                       }
                     />
-                    <div className="absolute inset-0 bg-gradient-to-r from-gray-900/80 via-transparent to-transparent">
+                    {/* <div className="absolute inset-0 bg-gradient-to-r from-gray-900/80 via-transparent to-transparent">
                       <span className="text-xs md:text-sm font-medium text-cyan-300">
                         {book.printType}
                       </span>
-                    </div>
+                    </div> */}
                   </div>
                   <div className="mt-4 md:mt-6">
                     <h3 className="text-lg md:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">
