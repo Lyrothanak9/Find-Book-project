@@ -3,7 +3,14 @@ import FloatingParticle from "./FloatingParticle";
 import { BookOpenIcon } from "@heroicons/react/24/outline";
 import { Github } from "lucide-react"; 
 
-export const Footer = () => {
+const EXPLORE_QUERIES = {
+  Trending: "bestsellers",
+  "New Releases": "new releases",
+  Genres: "fiction",
+  Authors: "classic authors",
+};
+
+export const Footer = ({ onExplore }) => {
   return (
     <footer className="relative bg-gradient-to-b from-gray-900 to-gray-900/95 backdrop-blur-2xl border-t border-t-gray-800">
       <FloatingParticle />
@@ -14,7 +21,7 @@ export const Footer = () => {
             <div className="flex justify-center sm:justify-start items-center space-x-2">
               <BookOpenIcon className="h-8 w-8 text-cyan-400" />
               <span className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                BOOKSHOW
+                FINDBOOK
               </span>
             </div>
             <p className="text-gray-400 text-sm">
@@ -29,10 +36,16 @@ export const Footer = () => {
               Explore
             </h3>
             <ul className="space-y-3">
-              {["Trending", "New Releases", "Genres", "Authors"].map((item) => (
+              {Object.entries(EXPLORE_QUERIES).map(([item, query]) => (
                 <li key={item}>
                   <a
-                    href="#"
+                    href="#hero"
+                    onClick={(e) => {
+                      if (onExplore) {
+                        e.preventDefault();
+                        onExplore(query);
+                      }
+                    }}
                     className="text-gray-400 hover:text-cyan-300 text-sm transition-colors flex items-center justify-center sm:justify-start group"
                   >
                     <span className="w-2 h-2 bg-cyan-400 rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>

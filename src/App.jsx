@@ -8,15 +8,21 @@ import Card from './components/Card';
 import { Footer } from './components/Footer';
 function App() {
   const [searchQuery, setSearchQuery] = useState('Books');
+
+  const handleSearch = (term) => {
+    setSearchQuery(term);
+    document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <>
-     <div className='min-h-screen bg-gray-900'>
-      <Navbar handleSearch={(term) => setSearchQuery(term)}  />
-      <Banner />
-      <Card searchQuery= {searchQuery}/>
-     </div>\
-      <Footer />
-    </>
+    <div className='min-h-screen bg-gray-900 flex flex-col'>
+      <Navbar handleSearch={handleSearch} />
+      <main className='flex-1'>
+        <Banner />
+        <Card searchQuery={searchQuery} />
+      </main>
+      <Footer onExplore={handleSearch} />
+    </div>
   )
 }
 
